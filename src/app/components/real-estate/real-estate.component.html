@@ -1,0 +1,65 @@
+
+<div id="realestatepost">
+<h1 id="title1">{{apartment.title}}</h1>
+ 
+    <h2 id="adress">Adress: {{apartment.adress}}</h2>
+    
+
+
+<div id="images">
+
+    <ng-container *ngIf="apartment.images && apartment.images.length > 0; else noImages ">
+    <ng-container *ngFor="let image of apartment.images; let i = index">
+        <div (click)="displayCarousel()"  style="background-image: url('http://localhost:80/{{image.location}}')" [class]="i == 0? 'main':'sidebar1+index'" ></div>
+    </ng-container>
+
+
+
+    </ng-container>
+    <ng-template #noImages>
+            <div style="background-image: url('../../../assets/images/no_image.jpg')" class='main' image-id='0'></div>
+    </ng-template>
+</div>
+<h2 id="price"><div id="textprice">{{apartment.price}} &euro;</div></h2>
+<div id="basic_info">
+  <span><span class="header">Area</span><span class="value">{{ apartment.area }}<sup>2</sup></span></span>
+  <span><span class="header">Balcony</span><span class="value">{{ apartment.terrace? "Yes": "No" }}</span></span>
+  <span><span class="header">Rooms</span><span class="value">{{ apartment.numberOfRooms }}</span></span>
+  <span><span class="header">Type</span><span class="value">{{ apartment.type_name }}</span></span>
+</div>
+
+
+<div id="aditionalDescription">
+  <h2>Aditional Informations</h2>
+  <p>{{ apartment.description }}</p>
+</div>
+
+<div id="owner">
+  <h1>
+    <a [routerLink]="['/userProfile']" [queryParams]="{ id: apartment.owner }">
+      {{ apartment.f_name }} {{ apartment.l_name }}
+    </a>
+  </h1>
+
+  <ng-container *ngIf="logged; else notLogged">
+    <p>Email: <a [href]="'mailto:' + apartment.email">{{ apartment.email }}</a></p>
+  </ng-container>
+  <ng-template #notLogged>
+    <p>Email: {{ apartment.email |  hideEmail}} <br>
+      <a style="color: blue" routerLink="/login">Login</a> to see whole mail
+    </p>
+  </ng-template>
+</div>
+
+
+
+<div id="holder_edit" *ngIf="logged && userId == apartment.owner">
+ 
+    <button   id="submit" value="DELETE" (click)="delete()">DELETE</button>
+ 
+  <a id="edit" [routerLink]="['/editPost', apartment.id]">EDIT</a>
+</div>
+
+
+</div>
+<app-preview-images [ngStyle]="getStyles()" [canEdit]="false" (closePreview)="close()" [images]="imageUrls || []"></app-preview-images>

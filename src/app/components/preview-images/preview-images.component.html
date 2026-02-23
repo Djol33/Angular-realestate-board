@@ -1,0 +1,19 @@
+
+
+<div class="overlay">
+     
+
+<div id="previewImages" class="imgholder">
+
+     <i  class="fa-solid fa-xmark" (click)="close()"></i>
+    <i *ngIf="canEdit" class="fa-solid fa-trash" (click)="deleteImage()"></i>
+    <div class="container">
+<i class="fa-solid fa-angle-left" (click) ="prevImage()"></i>
+ <img [src]="previewUrl" alt="preview" class="preview-img" />
+ 
+<i class="fa-solid fa-angle-right" (click)="nextImage()"></i>
+    </div>
+
+
+</div>
+</div>

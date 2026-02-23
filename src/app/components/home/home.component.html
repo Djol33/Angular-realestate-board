@@ -1,0 +1,20 @@
+
+    <h1 id="title">All Apartments </h1>
+    <div id="allApartments">
+<app-child (messageEvent)="receiveMessage($event)" ></app-child>
+<div id="apartments" *ngIf="realEstateArray.length; else msg">
+ 
+    <app-real-estate-card *ngFor="let apartment of realEstateArray |  slice:pagination*10:pagination*10 + 10" [apartment]="apartment"></app-real-estate-card>
+ 
+</div>
+ <ng-template #msg  >
+ <div id="noContent">
+  There is no content
+ </div>
+  
+    </ng-template>
+          
+        </div>   
+
+    <app-pagination (pageEvent)="receivePage($event)" [pagination]="realEstateCount"></app-pagination>
+ 

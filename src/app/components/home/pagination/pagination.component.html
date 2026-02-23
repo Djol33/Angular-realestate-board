@@ -1,0 +1,30 @@
+<div id="pagination" *ngIf="pages != null && pages != undefined">
+    
+    <ng-container *ngIf="pageRange.length <= 6; else complexPagination">
+        <!-- Simple: show all pages -->
+        <span *ngFor="let page of pageRange; let i = index"
+              [ngClass]="curentPage == i ? 'active': ''" 
+              (click)="setPagination(i)">
+            {{i + 1}}
+        </span>
+    </ng-container>
+
+    <ng-template #complexPagination>
+        <!-- Complex: show first, last, and 3 pages around current -->
+        <span [ngClass]="curentPage == 0 ? 'active': ''" (click)="setPagination(0)">1</span>
+        
+        <span *ngIf="curentPage > 2" class="ellipsis">...</span>
+        
+        <!-- Dynamic middle pages -->
+        <span *ngIf="curentPage > 1" (click)="setPagination(curentPage - 1)">{{curentPage}}</span>
+        <span *ngIf="curentPage > 0 && curentPage < pageRange.length - 1" class="active">{{curentPage + 1}}</span>
+        <span *ngIf="curentPage < pageRange.length - 2" (click)="setPagination(curentPage + 1)">{{curentPage + 2}}</span>
+        
+        <span *ngIf="curentPage < pageRange.length - 3" class="ellipsis">...</span>
+        
+        <span [ngClass]="curentPage == pageRange.length - 1 ? 'active': ''" 
+              (click)="setPagination(pageRange.length - 1)">
+            {{pageRange.length}}
+        </span>
+    </ng-template>
+</div>

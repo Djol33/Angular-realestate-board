@@ -1,0 +1,27 @@
+        <div id="filter">
+            <form id="filters" >
+                <label for="search">Search</label>
+                <input type="text" id="search" [(ngModel)]="search" (change)="change()"  name="search" placeholder="Seach list of apartments"/>
+                
+                <label for="tipObjekta">Type of Real Estate</label>
+                <select name="tipObjekta" id="tipObjekta" [(ngModel)]="selectedType" (change)="change()" required="required">
+                    <option value="1,2,3" selected >All</option>
+                    <option *ngFor="let t of type" value="{{t.id}}">{{t.naziv}}</option>
+                </select>
+                <label for="select">Select city</label>
+                <input type="text" name="cityconsole" list="city" (keydown)="onEnter($event)"   id="cityconsole" placeholder="Select city">
+                <datalist name="city" id="city" required="required" >
+                    <option  *ngFor="let c of city" value="{{c.id}}">{{c.city}}</option>
+ 
+                </datalist>
+                <div id="selectedCities" >
+                 <div *ngFor="let c of selectedCities" class="cityItem" (click)="removeCity(c)">
+                    <span>{{c.city}}</span>
+                    <span class="removeCity fa-solid fa-xmark icon" ></span>
+                </div>
+                </div>
+
+                <input type="hidden" name="hidden" id="hidden" value="">
+            </form>
+
+        </div>

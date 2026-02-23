@@ -1,0 +1,73 @@
+<div class="register-container">
+  <div class="register-form">
+    <h2>Register</h2>
+    
+    <form (ngSubmit)="register()" >
+      <div class="form-group">
+        <label for="fName">First Name:</label>
+        <input 
+          type="text" 
+          name="fName" 
+          id="fName" 
+          [(ngModel)]="fName" 
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="lName">Last Name:</label>
+        <input 
+          type="text" 
+          name="lName" 
+          id="lName" 
+          [(ngModel)]="lName" 
+          class="form-control"
+          required
+        />
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input 
+          type="email" 
+          name="email" 
+          id="email" 
+          [(ngModel)]="email" 
+          class="form-control"
+          required
+        />
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input 
+          type="password" 
+          name="password" 
+          id="password" 
+          [(ngModel)]="password"
+          class="form-control"
+          required
+          minlength="6"
+        />
+        <small class="form-text">Password must be at least 6 characters long</small>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+      
+      >
+       Register
+      </button>
+    </form>
+    
+    <div class="register-footer">
+      <p>Already have an account? <a routerLink="/login">Login here</a></p>
+    </div>
+  </div>
+</div>

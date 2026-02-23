@@ -1,0 +1,98 @@
+$blue:#002356;
+$yellow:#002356;
+$yellowdark:#002356;
+$darkgray:#444548;
+$lightgray:#f1f1f1;
+
+.blockApartment{
+                    display: flex;
+                    justify-content: flex-start;
+                    margin: auto;
+
+ 
+ 
+                    width:80%;
+                    height:fit-content;
+                    cursor: pointer;
+                    color:$darkgray;
+                    text-decoration: none;
+                    box-sizing: border-box;
+ 
+                    margin-bottom: 10px;
+                    border-radius: 15px;
+                    border:5px solid #e7e7e7;
+                     .image{
+                        width:200px;
+                        border-radius: 15px 0px 0px  15px;
+                        height:auto;
+                        background-position:center;
+                        background-size: cover;
+                    }
+                    #col2{
+                        overflow: hidden;
+                        box-sizing: border-box;
+                        padding:15px;
+                        h1{
+                            font-size: 1.1rem;
+ 
+                            
+                            margin-bottom: 4px;
+                            &:hover{
+                                text-decoration: underline;
+                            }
+                        }
+                        .city{
+                            font-size: 1rem;
+                            margin-bottom: 4px;
+                        }
+                        .adress{
+                            font-size: 0.9rem;
+                            
+                            display: inline-block;
+                        }
+                        .areaRoomDiv{
+                            display: flex;
+                            align-items: center;
+                            justify-content: flex-start;
+                            margin:5px 0px;
+                            .numberOfRooms{
+       
+                                height: fit-content;
+                                margin-left:5px;
+                                padding-left: 5px;
+                                border-left: 1px solid $darkgray;
+                            }
+                        }
+                    }
+                    #col3{
+                        display: flex;
+                        align-items:end;
+                        justify-content: end;
+                        margin-left: auto;
+                        flex-direction: column;
+                        .priceSqm{
+                            margin-right: 15px;
+                        }
+
+                        .price{
+                            font-weight: bold;
+                            font-size: 2rem;
+                            box-sizing: border-box;
+                            padding:15px;
+                            padding-top:8px;
+                            color:$darkgray;
+ 
+ 
+
+                        }
+                    }
+                    #image{
+                        width:200px;
+                        border-radius: 15px 0px 0px  15px;
+                        height:200px;
+                        background-position:center;
+                        background-size: cover;
+                    }
+                }
+
+                *{text-decoration: none !important;}

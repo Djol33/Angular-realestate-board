@@ -1,0 +1,25 @@
+<div id="holder">
+
+
+    <div id="basicInfo">
+      <h1 id="heade">Welcome {{user.f_name}} {{user.l_name}}</h1>
+      <p id="email">{{user.email}}</p>
+      <button id="logout" (click)="logout()">Log Out</button>
+    </div>
+
+ 
+    <div>
+        <h2>List Of Real Estates</h2>
+        <div id='realestate' >
+            
+            
+<ng-container *ngFor="let apartment of realEstates">
+    <app-real-estate-card [apartment]="apartment"></app-real-estate-card>
+</ng-container>  </div>
+
+    </div>
+    
+
+ 
+
+  </div>

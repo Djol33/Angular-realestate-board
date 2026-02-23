@@ -1,0 +1,41 @@
+$blue:#002356;
+$yellow:#002356;
+$yellowdark:#002356;
+$darkgray:#444548;
+$lightgray:#f1f1f1;
+
+
+@mixin border(){
+    border:3px solid $blue;
+    color:black;
+}
+@mixin noBorder(){
+    background-color: $blue;
+    color:white;
+}
+
+
+
+
+
+
+
+
+
+
+div{
+    div{
+        width:80%;
+        margin: 20px auto;
+        div{
+            width:100%;
+        }
+    }
+}
+#logout{
+    padding:8px;
+    box-sizing: border-box;
+    background-color: transparent;
+    border-radius: 20px;
+    @include border;
+}

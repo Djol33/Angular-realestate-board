@@ -1,0 +1,13 @@
+<header>
+<h1><img src="../../../../assets/images/logonekretnine.png" alt="logo"></h1>
+<nav>
+
+<ul>
+    <li *ngFor="let item of menuItems">
+      <a [routerLink]="item.path">{{item.label}}</a>
+    </li>
+</ul>
+ 
+  </nav>
+
+</header>

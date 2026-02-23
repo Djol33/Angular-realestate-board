@@ -1,0 +1,24 @@
+<a class="blockApartment"   [routerLink]="['/openApartment', apartment?.id]" target="_blank" style="text-decoration: none; color: black;">
+ 
+<div
+  class="image"
+  [style.background-image]="'url(' + (image[0]?.location ? image[0].location : image) + ')'"
+></div> 
+  <div id="col2">
+    <h1>{{ apartment.title }}</h1>
+    <p class="city">{{ apartment.city_name }}</p>
+    <p class="adress">{{ apartment.adress }}</p>
+
+    <div class="areaRoomDiv">
+      <p class="area">{{ apartment.area }}m<sup>2</sup></p>
+      <p class="numberOfRooms">number of rooms: {{ apartment.numberOfRooms }}</p>
+    </div>
+  </div>
+
+  <div id="col3">
+    <p class="priceSqm">
+      {{ (+apartment.price / apartment.area ) | number:'1.0-2'}} &euro;/m<sup>2</sup>
+    </p>
+    <p class="price">{{ apartment.price }} &euro;</p>
+  </div>
+</a>

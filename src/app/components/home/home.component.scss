@@ -1,0 +1,126 @@
+$darkgray: #4f4f4f;
+$lightgray: #d5d5d5;
+$blue: #007bff;
+
+
+                        #title{
+                            margin-left: 30px;
+                            margin-bottom: 0px;;
+                        }
+
+                        #noContent{
+                            height: 60vh;
+                            margin: 0px auto;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        }
+#allApartments{
+ 
+        box-sizing: border-box;
+    height:fit-content !important;
+        padding: 25px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            grid-template-rows: 1fr;
+            grid-column-gap: 25px;
+            grid-row-gap: 25px;
+
+            height:max-content;
+
+
+            #filter { 
+                grid-area: 1 / 1 / 2 / 2; 
+               /* position: fixed;
+                top:100px;
+                bottom:100px;
+                top:auto;   
+                height: fit-content;*/
+                max-width: 350px;
+                width: 100%;
+ 
+                
+                 border-radius: 15px;     
+               // width: fit-content;
+                #lastClicked{
+                    text-decoration: none;
+                    color:black;
+                    margin-top:15px;
+                    margin-bottom: 15px;
+                    border:1px solid $darkgray;
+                    border-radius: 15px;
+                    box-sizing: border-box;
+                    padding: 15px;
+                    width:100%;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    align-items: center;
+                    h1, h2{
+                        font-size: 0.9rem;
+                        margin-bottom: 10px;
+                        margin-top: 10px;
+                    }
+                    p{
+                        margin:10px auto;
+                    }
+                    img{
+                        border-radius: 5px
+                    }
+                }
+
+                 #filters{
+                    background-color: $lightgray;
+                    box-sizing: border-box;
+                    padding: 15px;    
+                    border-radius: 15px;  
+                    width: 100%;
+                    #checkbx{
+                            input{
+                                display: inline;
+                                width: fit-content;
+                            }
+                            label{
+                                display: inline;
+                                margin:0px;
+                                margin-left:10px;
+                            }
+ 
+                    }
+                 }
+            #submit{
+                border:0px;
+                color:$blue;
+                background-color: transparent;
+                font-weight: bold;
+                font-size: 1.2rem;
+            }
+            #selectedCities{
+ 
+                display: flex;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+                align-items: center;
+                margin-top: 12px;
+                div{
+                    display: inline-block;
+
+                    width:fit-content;
+                    height:fit-content;
+                    box-sizing: border-box;
+                    padding: 5px;
+                    margin-top: 5px;
+                    margin-left: 5px;
+                    background-color: $blue;
+                    color:$lightgray;
+                    border-radius: 10px;
+                    .icon{
+                        margin-left:5px;
+                        padding-left: 5px;
+                        border-left:1px solid $lightgray
+                    }
+
+                }
+            }
+            }
+        }

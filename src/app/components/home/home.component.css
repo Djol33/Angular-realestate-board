@@ -1,0 +1,97 @@
+#allApartments {
+  box-sizing: border-box;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: 1fr;
+  grid-column-gap: 25px;
+  grid-row-gap: 25px;
+  height: 90vh;
+}
+#allApartments #filter {
+  grid-area: 1/1/2/2;
+  /* position: fixed;
+   top:100px;
+   bottom:100px;
+   top:auto;   
+   height: fit-content;*/
+  max-width: 350px;
+  width: 100%;
+  border-radius: 15px;
+}
+#allApartments #filter #lastClicked {
+  text-decoration: none;
+  color: black;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #4f4f4f;
+  border-radius: 15px;
+  box-sizing: border-box;
+  padding: 15px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+#allApartments #filter #lastClicked h1, #allApartments #filter #lastClicked h2 {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+#allApartments #filter #lastClicked p {
+  margin: 10px auto;
+}
+#allApartments #filter #lastClicked img {
+  border-radius: 5px;
+}
+#allApartments #filter #filters {
+  background-color: #d5d5d5;
+  box-sizing: border-box;
+  padding: 15px;
+  border-radius: 15px;
+  width: 100%;
+}
+#allApartments #filter #filters #checkbx input {
+  display: inline;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+#allApartments #filter #filters #checkbx label {
+  display: inline;
+  margin: 0px;
+  margin-left: 10px;
+}
+#allApartments #filter #submit {
+  border: 0px;
+  color: #007bff;
+  background-color: transparent;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+#allApartments #filter #selectedCities {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+}
+#allApartments #filter #selectedCities div {
+  display: inline-block;
+  width: -moz-fit-content;
+  width: fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+  box-sizing: border-box;
+  padding: 5px;
+  margin-top: 5px;
+  margin-left: 5px;
+  background-color: #007bff;
+  color: #d5d5d5;
+  border-radius: 10px;
+}
+#allApartments #filter #selectedCities div .icon {
+  margin-left: 5px;
+  padding-left: 5px;
+  border-left: 1px solid #d5d5d5;
+}/*# sourceMappingURL=home.component.css.map */
